@@ -1,0 +1,97 @@
+# Noise(d) 🖥️
+### The Internet is Loud. This is Your Dial-Up Sanctuary.
+
+A retro-futuristic productivity & mindfulness Flutter app with a Windows 95 / CRT monitor aesthetic.
+
+---
+
+## 🚀 Setup Instructions (VS Code + Flutter)
+
+### Prerequisites
+- Flutter SDK installed (`flutter --version` should work)
+- VS Code with Flutter & Dart extensions
+- A connected device or emulator
+
+### Steps
+
+1. **Copy this project** into your workspace folder.
+
+2. **Get dependencies:**
+   ```bash
+   flutter pub get
+   ```
+
+3. **Run the app:**
+   ```bash
+   flutter run
+   ```
+   Or press **F5** in VS Code.
+
+---
+
+## 📁 Project Structure
+
+```
+lib/
+├── main.dart                    # Entry point + boot → shell transition
+├── theme/
+│   └── crt_theme.dart           # Color palette & MaterialTheme
+├── widgets/
+│   └── crt_widgets.dart         # Shared: scanlines, buttons, cursor, LED
+└── screens/
+    ├── boot_screen.dart         # Boot sequence animation
+    ├── main_shell.dart          # Title bar, menu bar, sidebar, tab bar
+    ├── pixel_town_screen.dart   # Pixel Town focus mode
+    ├── defrag_screen.dart       # Audio Defragmentation
+    ├── shredder_screen.dart     # Notepad.exe journaling
+    └── lan_party_screen.dart    # Bluetooth P2P radar
+```
+
+---
+
+## ✨ Features
+
+| Module | Description |
+|---|---|
+| **Boot Screen** | Animated terminal boot sequence with staggered text lines |
+| **Pixel Town** | 12×7 isometric grid city. Lock your phone → town grows in real time |
+| **Defrag** | Windows 95-style defragmentation with 120-cell animated grid |
+| **Shredder** | Type anxieties → AI anxiety monitor → shred with animation |
+| **LAN Party** | Animated radar scanner + tap-to-connect nearby users |
+
+---
+
+## 🎨 Design Notes
+
+- **Font**: Courier (system monospace, closest to VT323)
+- **Colors**: `CRTColors.green (#39FF14)`, `CRTColors.amber (#FFB000)`
+- **CRT Effect**: `ScanlinePainter` draws repeating horizontal lines + vignette via `CustomPaint`
+- **All animations**: `AnimationController` + `AnimatedContainer` — no external animation packages needed
+
+---
+
+## 📦 Dependencies
+
+```yaml
+google_fonts: ^6.1.0       # Optional — for VT323 pixel font (see note below)
+shared_preferences: ^2.2.2 # For persisting town state
+provider: ^6.1.1           # State management (ready to use)
+```
+
+### To enable VT323 pixel font (recommended for presentation):
+In `crt_widgets.dart`, replace `fontFamily: 'Courier'` with:
+```dart
+import 'package:google_fonts/google_fonts.dart';
+// ...
+style: GoogleFonts.vt323(fontSize: size, color: color, ...)
+```
+
+---
+
+## 🎤 Presentation Tips (May 4, 2026)
+
+1. **Open with sound** — play the dial-up modem handshake audio as you tap the app
+2. **Demo the boot screen** — let it run fully, the amber WARNING line always gets a reaction
+3. **Lock the phone live** — show Pixel Town growing in real time during your talk
+4. **Type anxiety in Shredder** — write something real, then hit SHRED in front of the audience
+5. **Show the radar** — tap a user chip to unlock a game; this demonstrates the LAN Party concept visually
